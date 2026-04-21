@@ -14,8 +14,10 @@ const Create = () => {
 
     const SubmitHandler = (recipe) => {
         recipe.id = nanoid();
-
-        setdata([...data, recipe]);
+        const copydata = [...data];
+        copydata.push(recipe);
+        setdata(copydata);
+        localStorage.setItem("recipes", JSON.stringify(copydata));
         toast.success("new recipe created!");
         reset();
         navigate("/recipes");
